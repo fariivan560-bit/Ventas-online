@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos Deportivos con Fondos Animados</title>
+    <style>
+        /* Fondo Animado de Colores */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .welcome-msg {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 20px auto 0 auto;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .teams-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto padding 20px;
+            padding: 20px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            width: 280px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-logo {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+
+        .team-card h2 {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .btn-ver-mas {
+            background-color: #e73c7e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-ver-mas:hover {
+            background-color: #ee7752;
+        }
+
+        /* Secciones de Productos ocultas inicialmente */
+        .products-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px auto;
+            max-width: 1100px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .products-section:target {
+            display: block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .product-item {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            background: #fff;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Simulación de imágenes con estilo limpio y representativo */
+        .product-image-placeholder {
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        /* Pelota de fútbol saltando */
+        .bouncing-ball {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            font-size: 24px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .price-badge {
+            background: #27ae60;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Columnas de Redes Sociales inferiores */
+        .social-footer {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .social-column {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .social-column:hover {
+            transform: scale(1.03);
+        }
+
+        .social-column.whatsapp { background-color: #25D366; }
+        .social-column.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .social-column.facebook { background-color: #1877F2; }
+
+        .social-column a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .social-column a:hover {
+            background: rgba(0,0,0,0.4);
+        }
+
+        .close-btn {
+            background: #333;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Productos deportivos con fondos animados de colores</h1>
+        <div class="welcome-msg">
+            ¡Hola! Nos complace enormemente saludarte y darte la bienvenida a nuestra tienda virtual. ¡Esperamos que disfrutes tu experiencia! 😄✨
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Equipos -->
+    <div class="teams-container">
+        
+        <!-- River Plate -->
+        <div class="team-card">
+            <div class="team-logo">⚪🔴⚪</div>
+            <h2>River Plate</h2>
+            <p>El Millonario</p>
+            <a href="#river" class="btn-ver-mas">Ver más</a>
+        </div>
+
+        <!-- Boca Juniors -->
+        <div class="team-card">
+            <div class="team-logo">🔵🟡🔵</div>
+            <h2>Boca Juniors</h2>
+            <p>El Xeneize</p>
+            <a href="#boca" class="btn-ver-mas">Ver más</a>
+        </div>
+
+        <!-- Racing Club -->
+        <div class="team-card">
+            <div class="team-logo">🩵⚪🩵</div>
+            <h2>Racing Club</h2>
+            <p>La Academia</p>
+            <a href="#racing" class="btn-ver-mas">Ver más</a>
+        </div>
+
+        <!-- Independiente -->
+        <div class="team-card">
+            <div class="team-logo">🔴🔴🔴</div>
+            <h2>Independiente</h2>
+            <p>El Rojo de Avellaneda</p>
+            <a href="#independiente" class="btn-ver-mas">Ver más</a>
+        </div>
+
+        <!-- Selección Argentina -->
+        <div class="team-card">
+            <div class="team-logo">🩵⚪🩵 ⭐⭐⭐</div>
+            <h2>Selección Argentina</h2>
+            <p>La Scaloneta</p>
+            <a href="#argentina" class="btn-ver-mas">Ver más</a>
+        </div>
+
+    </div>
+
+    <!-- SECCIONES DE PRODUCTOS (Se activan con el Ver Más) -->
+
+    <!-- River Plate -->
+    <div id="river" class="products-section">
+        <a href="#" class="close-btn">Cerrar ✕</a>
+        <h2>Indumentaria de River Plate</h2>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #c0392b;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Conjunto Deportivo Oficial</h3>
+                <p>Friza premium con escudo bordado.</p>
+                <div class="price-badge">$135.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">👕<span class="bouncing-ball">⚽</span></div>
+                <h3>Remera de Entrenamiento</h3>
+                <p>Tecnología AEROREADY transpirable.</p>
+                <div class="price-badge">$58.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #e74c3c;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Campera Rompeviento</h3>
+                <p>Ideal para días lluviosos y entrenamientos.</p>
+                <div class="price-badge">$95.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">🎽<span class="bouncing-ball">⚽</span></div>
+                <h3>Camiseta Titular</h3>
+                <p>La mítica banda roja oficial.</p>
+                <div class="price-badge">$89.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #34495e;">🩳<span class="bouncing-ball">⚽</span></div>
+                <h3>Short de Juego</h3>
+                <p>Negro tradicional con tiras rojas.</p>
+                <div class="price-badge">$42.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">🧦<span class="bouncing-ball">⚽</span></div>
+                <h3>Medias Oficiales</h3>
+                <p>Tejido elástico de alta compresión.</p>
+                <div class="price-badge">$14.500</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boca Juniors -->
+    <div id="boca" class="products-section">
+        <a href="#" class="close-btn">Cerrar ✕</a>
+        <h2>Indumentaria de Boca Juniors</h2>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2c3e50;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Conjunto Deportivo</h3>
+                <p>Azul y oro de presentación.</p>
+                <div class="price-badge">$135.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #f1c40f;">👕<span class="bouncing-ball">⚽</span></div>
+                <h3>Remera Algodón</h3>
+                <p>Uso urbano con diseño exclusivo.</p>
+                <div class="price-badge">$55.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2c3e50;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Campera de Abrigo</h3>
+                <p>Térmica para el invierno xeneize.</p>
+                <div class="price-badge">$110.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2980b9;">🎽<span class="bouncing-ball">⚽</span></div>
+                <h3>Camiseta Titular</h3>
+                <p>Azul con la franja amarilla histórica.</p>
+                <div class="price-badge">$89.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2c3e50;">🩳<span class="bouncing-ball">⚽</span></div>
+                <h3>Short Oficial</h3>
+                <p>Calce perfecto, material reciclado.</p>
+                <div class="price-badge">$42.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2980b9;">🧦<span class="bouncing-ball">⚽</span></div>
+                <h3>Medias de Juego</h3>
+                <p>Amarillo y azul con acolchado.</p>
+                <div class="price-badge">$14.500</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Racing Club -->
+    <div id="racing" class="products-section">
+        <a href="#" class="close-btn">Cerrar ✕</a>
+        <h2>Indumentaria de Racing Club</h2>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #5dade2;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Conjunto Microfibra</h3>
+                <p>Conjunto oficial celeste y blanco.</p>
+                <div class="price-badge">$120.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">👕<span class="bouncing-ball">⚽</span></div>
+                <h3>Remera de Entrenamiento</h3>
+                <p>Ligera y de rápido secado.</p>
+                <div class="price-badge">$52.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2e4053;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Campera Premium</h3>
+                <p>Algodón rústico con cierre completo.</p>
+                <div class="price-badge">$88.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #5dade2;">🎽<span class="bouncing-ball">⚽</span></div>
+                <h3>Camiseta Oficial</h3>
+                <p>A bastones celestes y blancos.</p>
+                <div class="price-badge">$82.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">🩳<span class="bouncing-ball">⚽</span></div>
+                <h3>Short de Fútbol</h3>
+                <p>Blanco con detalles en celeste.</p>
+                <div class="price-badge">$39.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #5dade2;">🧦<span class="bouncing-ball">⚽</span></div>
+                <h3>Medias de Racing</h3>
+                <p>Ajuste ergonómico de alta calidad.</p>
+                <div class="price-badge">$13.000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Independiente -->
+    <div id="independiente" class="products-section">
+        <a href="#" class="close-btn">Cerrar ✕</a>
+        <h2>Indumentaria de Independiente</h2>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #c0392b;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Conjunto Deportivo Rojo</h3>
+                <p>Rendimiento deportivo superior.</p>
+                <div class="price-badge">$120.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2c3e50;">👕<span class="bouncing-ball">⚽</span></div>
+                <h3>Remera Alternativa</h3>
+                <p>Color azul noche con detalles blancos.</p>
+                <div class="price-badge">$52.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #c0392b;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Campera Deportiva</h3>
+                <p>Campera con bolsillos con cierre.</p>
+                <div class="price-badge">$88.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #e74c3c;">🎽<span class="bouncing-ball">⚽</span></div>
+                <h3>Camiseta Titular</h3>
+                <p>El rojo infierno con el escudo clásico.</p>
+                <div class="price-badge">$82.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #e74c3c;">🩳<span class="bouncing-ball">⚽</span></div>
+                <h3>Short Oficial</h3>
+                <p>Rojo con tela de alta tecnología.</p>
+                <div class="price-badge">$39.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">🧦<span class="bouncing-ball">⚽</span></div>
+                <h3>Medias del Rojo</h3>
+                <p>Protección reforzada en talón y punta.</p>
+                <div class="price-badge">$13.000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selección Argentina -->
+    <div id="argentina" class="products-section">
+        <a href="#" class="close-btn">Cerrar ✕</a>
+        <h2>Indumentaria de la Selección Argentina ⭐⭐⭐</h2>
+        <div class="products-grid">
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2980b9;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Conjunto de las 3 Estrellas</h3>
+                <p>El conjunto de los campeones del mundo.</p>
+                <div class="price-badge">$149.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #f1c40f;">👕<span class="bouncing-ball">⚽</span></div>
+                <h3>Remera de Concentración</h3>
+                <p>Detalles dorados de campeones.</p>
+                <div class="price-badge">$65.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #34495e;">🧥<span class="bouncing-ball">⚽</span></div>
+                <h3>Campera de Himno</h3>
+                <p>La que usan los jugadores al salir a la cancha.</p>
+                <div class="price-badge">$115.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #85c1e9;">🎽<span class="bouncing-ball">⚽</span></div>
+                <h3>Camiseta Titular AFA</h3>
+                <p>Con el parche de Campeón del Mundo y 3 estrellas.</p>
+                <div class="price-badge">$99.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #2c3e50;">🩳<span class="bouncing-ball">⚽</span></div>
+                <h3>Short de la Selección</h3>
+                <p>Negro con detalles dorados oficiales.</p>
+                <div class="price-badge">$46.000</div>
+            </div>
+            <div class="product-item">
+                <div class="product-image-placeholder" style="background: #ffffff; color: #000; border:1px solid #ccc;">🧦<span class="bouncing-ball">⚽</span></div>
+                <h3>Medias de AFA</h3>
+                <p>Blancas con tiras celestes y el sol de mayo.</p>
+                <div class="price-badge">$16.000</div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Sección Inferior de Contacto (3 Columnas) -->
+    <div class="social-footer">
+        
+        <!-- WhatsApp -->
+        <div class="social-column whatsapp">
+            <h2>WhatsApp</h2>
+            <p>¡Chatea directamente con nosotros!</p>
+            <a href="https://wa.me/5493704839510?text=%C2%A1hola%20ivan%21%20quiero%20mas%20informacion%20sobre%20un%20producto%20%F0%9F%98%83" target="_blank">Contactar 💬</a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="social-column instagram">
+            <h2>Instagram</h2>
+            <p>Seguinos y mira nuestras novedades.</p>
+            <a href="https://www.instagram.com/fabriciomoreno667?igsh=aGI2bTB0dGppbTY3" target="_blank">Ver Perfil 📸</a>
+        </div>
+
+        <!-- Facebook -->
+        <div class="social-column facebook">
+            <h2>Facebook</h2>
+            <p>Sumate a nuestra comunidad virtual.</p>
+            <a href="https://www.facebook.com/profile.php?id=100042143706454" target="_blank">Ir a Facebook 👍</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
